@@ -14,6 +14,26 @@
 > 📐 **코드 안의 서식 수치는 예시 값입니다.** 여백 · 표 폭 · 글꼴 · 글자 크기 · 색은 실제 학원 교재와 **다르게** 바꿔 두었습니다.
 > 학원 서식을 보호하기 위해서이며, 실제 값은 비공개 템플릿과 함께 관리합니다. 수치가 든 설명 주석도 같은 이유로 뺐습니다.
 
+## Try the document check · 원문 누락 직접 확인하기
+
+A paid tool for a Korean English academy. The public demo uses three invented sentences and the same document checker as the workbook pipeline. It runs locally, with no model call or client files.
+
+학원에서 조교가 인쇄하기 전에 확인할 수 있도록, 원문이 빠지면 문서 생성을 중단합니다. 아래 예제는 임시 Word 문서에서 두 번째 문장을 일부러 빼고, 다시 넣어 같은 검사를 실행합니다. 학원 양식과 실제 문항은 사용하지 않습니다.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 Tools/demo_integrity.py
+```
+
+```text
+Incomplete: BLOCKED — missing ‘On Saturdays it closes at noon.’
+Restored: PASS — all three sentences found.
+```
+
+[예제 코드](Tools/demo_integrity.py) · [검사 코드](Tools/integrity.py)
+
+**설계 결정** · 생성된 해설과 별도로 원문을 보관하고, 최종 Word 파일을 다시 읽어 대조합니다. 문장이 문서 안에 있는지 확인하는 검사입니다. 해설의 의미와 수업에 적합한지는 사람이 판단합니다.
+
 ## 동작 흐름
 
 ```
